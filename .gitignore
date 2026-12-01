@@ -1,0 +1,7 @@
+# never commit ROMs or build output
+*.gb
+*.gbc
+*.sgb
+*.part
+*.sav
+__pycache__/
