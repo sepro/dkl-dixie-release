@@ -23,6 +23,9 @@ GEN = ROOT / "src" / "dkl1" / "dixie" / "gen"
 BANK5_CODE_SIZE = 48   # bank-5 bytes for the rope draw nudge (ropedraw.asm)
 DY = 19          # DKL2 feet are at y~0 of the origin, Diddy's at y~19 of the DKL1 base
 MAX_OBJS = 8
+# art frames allowed more objects: the checkpoint respawn (state $1F) uploads up to 20 tiles in the original
+# (Diddy's entry 0E), so its frames may use 10 objects (tools/dixie/compose_respawn.py)
+ART_MAX_OBJS = {"respawn_": 10}
 
 
 def s8(v):
@@ -182,10 +185,10 @@ FREED_META = [[0x4998, 0x49CC], [0x4A00, 0x4A69]]
 FREED_MAX_TILES = 12            # the object engine streams a frame into a 12-tile half of a VRAM slot
 
 
-def dkl1_frame(tiles, lay_abs):
+def dkl1_frame(tiles, lay_abs, max_objs=MAX_OBJS):
     """-> (tile bytes, metasprite bytes) in DKL1 format."""
     n = len(lay_abs)
-    assert n <= MAX_OBJS, n
+    assert n <= max_objs, n
     meta = bytearray([4 * n])
     for dy, dx in lay_abs:
         meta += bytes([(dy + DY) & 0xFF, dx & 0xFF])
@@ -370,7 +373,8 @@ def main():
             tiles, lay = tile_pixels(placed(f, *it[3:]))
         else:
             tiles, lay = tile_pixels(scaled(frame_pixels(f), it[3]))
-        tiles, meta = dkl1_frame(tiles, lay)
+        max_objs = next((v for k, v in ART_MAX_OBJS.items() if it[0] == "a" and it[1].startswith(k)), MAX_OBJS)
+        tiles, meta = dkl1_frame(tiles, lay, max_objs)
         (gb,), src = galloc.take(len(tiles))
         assert src + len(tiles) <= 0x8000
         _, ma = malloc.take_in_page(len(meta))

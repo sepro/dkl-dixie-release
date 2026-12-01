@@ -43,6 +43,7 @@ STEPS = [
     ("Dixie frames: popping out of the tornado", "compose_pop.py"),
     ("Dixie frames: freed from the DK barrel", "compose_freed.py"),
     ("Dixie frames: crawl", "compose_crawl.py"),
+    ("Dixie frames: checkpoint respawn", "compose_respawn.py"),
     ("Dixie sprites and animation lists (the slow step: a few minutes)", "build_gfx.py"),
     ("DK coin", "build_coin.py"),
 ]

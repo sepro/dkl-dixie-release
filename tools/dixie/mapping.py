@@ -28,7 +28,12 @@ MAP = {
         ("anim", 0x26, [9, 0x0A, 0x0A, 0x0A, 0x0D, 0x0E, 0x0F], 7),
         # 11-22: spinning (shot from a barrel cannon, state $1B uses $13-$22): DKL2's curled spin $32
         # (the same frames the 20-entry segment had: frame i*8//20)
-        ("anim", 0x32, [0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6], 18),
+        # 12: NOT spin: the first falling frame after walking off a ledge or the checkpoint respawn (00:21A3 takes
+        # it from the Kong page +$1C; Diddy's is hunched, carrying on from his respawn crouch) -> her falling
+        # pose 26.0B, the pose her respawn frames end on (compose_respawn.py)
+        ("anim", 0x32, [0], 1),
+        ("anim", 0x26, [0x0B], 1),
+        ("anim", 0x32, [0, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6], 16),
         # 23-24: Diddy's upright launch pose, shown by the tire / bumper bounce (04:4B53 sets $23 for Diddy,
         # $21 for DK); Dixie code switches to the jump animation the next frame (vertical.asm DixieBounce),
         # so this is her jump's first frame
@@ -115,7 +120,11 @@ MAP = {
            ("art", ["net_42", "net_43", "net_44", "net_45", "net_46", "net_47", "net_48"])],
     # $1A: walks with arms forward (forced: loops 00-0B, 3 game frames each): Dixie's walk (adaptation)
     0x1A: [("anim", 0x22, [0, 1, 2, 3, 4, 5, 6, 7], 12)],
-    0x1F: [("keep", 15)],
+    # $1F: checkpoint respawn (level start with $C464 set, 0C:5C33; handler 03:45CA, 3 game frames per entry,
+    # then state $29). 00 empty, 01-04 spinning ring flattening into a disc (shared with DK, kept); 05-0E Diddy
+    # falls out of the disc tail first. Dixie: the disc + her falling pose 26.0B coming out feet first
+    # (tools/dixie/compose_respawn.py -> art/respawn_*.txt, up to 10 objects: build_gfx.ART_MAX_OBJS)
+    0x1F: [("keep", 5), ("art", [f"respawn_{e:02x}" for e in range(0x05, 0x0F)])],
     # swimming: Dixie code sets the frame (water.asm), entries 0-7 = anim 2D, 8-10 unused
     0x22: [("anim", 0x2D, [0, 1, 2, 3, 4, 5, 6, 7, 7, 7, 7], 11)],
     # $24: carry the DK barrel (recorded in level 1: run into it with B held): pick up 00-05, carry walk
