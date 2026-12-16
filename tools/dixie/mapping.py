@@ -34,10 +34,13 @@ MAP = {
         ("anim", 0x32, [0], 1),
         ("anim", 0x26, [0x0B], 1),
         ("anim", 0x32, [0, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6], 16),
-        # 23-24: Diddy's upright launch pose, shown by the tire / bumper bounce (04:4B53 sets $23 for Diddy,
+        # 23: Diddy's upright launch pose, shown by the tire / bumper bounce (04:4B53 sets $23 for Diddy,
         # $21 for DK); Dixie code switches to the jump animation the next frame (vertical.asm DixieBounce),
         # so this is her jump's first frame
-        ("anim", 0x26, [2], 2),
+        ("anim", 0x26, [2], 1),
+        # 24: jumping or falling with a barrel (00:298B, 00:21B5): held until she lands or throws -> barrel in her
+        # hair, as DKL2's carry jump (state $1C, anim $40); barrel position in carry.asm ("carry air")
+        ("anim", 0x40, [0], 1),
         # 25-2E: NOT free: the select-game screen reads entry $25 at its ROM address (05:67BC)
         ("keep", 10),
         # 2F-33: helicopter spin (vertical.asm, ST_AIR_LIST_HELI); the list is moved to fit them
