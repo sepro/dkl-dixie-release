@@ -1,5 +1,5 @@
 {
- "version": "0.1.2",
+ "version": "0.1.3",
  "inputs": {
   "dkl1": {
    "name": "Donkey Kong Land (Game Boy)",
@@ -10,7 +10,7 @@
    "sha1": "89cc4f01653a6105ee5c00e10fc65aa1437fd320"
   }
  },
- "output_sha1": "60e9653de5036144e7a427a5c144a490c05353bc",
+ "output_sha1": "69e67ae4fd8d8c48ed2818a2bb64c9a63dd382a4",
  "generated": [
   [1, 24649, 55],
   [5, 17296, 15],
